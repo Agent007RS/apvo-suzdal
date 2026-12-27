@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Интернет-приемная АПВО | Суздаль RP</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <!-- Полный CSS код приведен ниже в отдельном блоке -->
+</head>
+<body>
+ <!-- Разметка и скрипты портала размещены в секции на вашем сайте -->
+</body>
+</html>
+<section class="apvo-wrap" id="apvo-portal">
+  <!-- Header -->
+  <header class="apvo-header">
+    <div class="apvo-container">
+      <div class="apvo-header-row">
+        <div class="apvo-brand">
+          <div class="apvo-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4zm-1 6h2v2h-2V8zm0 4h2v6h-2v-6z"/>
+            </svg>
+          </div>
+          <div class="apvo-titles">
+            <span class="apvo-subtitle">Официальный портал</span>
+            <h1 class="apvo-title">Адвокатская Палата Владимирской области</h1>
+            <span class="apvo-rp-badge">Интернет-приемная Палаты • Проект «Суздаль RP»</span>
+          </div>
+        </div>
+
+        <div class="apvo-auth-zone">
+          <div id="apvo-guest-block">
+            <button type="button" class="apvo-btn-discord" id="apvo-login-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+              Войти через Discord
+            </button>
+            <div class="apvo-vpn-note">Если окно входа не открывается, убедитесь, что ваш VPN или прокси работает для браузера</div>
+          </div>
+
+          <div id="apvo-user-block" class="apvo-user-profile" style="display: none;">
+            <img src="" id="apvo-user-avatar" class="apvo-avatar" alt="Avatar">
+            <div class="apvo-user-meta">
+              <span id="apvo-user-name" class="apvo-user-name">Загрузка...</span>
+              <span id="apvo-role-badge" class="apvo-role-tag apvo-role-user">Игрок</span>
+            </div>
+            <button type="button" class="apvo-btn-logout" id="apvo-logout-btn">Выйти</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="apvo-nav-bar">
+    <div class="apvo-container">
+      <div class="apvo-nav-list" role="tablist">
+        <button type="button" class="apvo-nav-btn apvo-active" data-tab="tab-appeals" role="tab">
+          1. Открытая приемная (Анкета)
+        </button>
+        <button type="button" class="apvo-nav-btn" data-tab="tab-faq" role="tab">
+          2. Вопросы и ответы
+        </button>
+        <button type="button" class="apvo-nav-btn" data-tab="tab-complaints" role="tab">
+          3. Жалобы на адвокатов (КК)
+        </button>
+        <button type="button" class="apvo-nav-btn" id="apvo-nav-my" data-tab="tab-my" role="tab" style="display: none;">
+          4. Мои обращения
+        </button>
+        <button type="button" class="apvo-nav-btn" id="apvo-nav-admin" data-tab="tab-admin" role="tab" style="display: none;">
+          5. Кабинет Президента АПВО
+          <span class="apvo-nav-badge">ADMIN</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="apvo-main">
+    <div class="apvo-container">
+      <div id="apvo-toast-msg" class="apvo-toast" role="alert"></div>
+
+      <!-- TAB 1: Открытая приемная (Анкета) -->
+      <div id="tab-appeals" class="apvo-tab-panel apvo-active" role="tabpanel">
+        <div class="apvo-notice">
+          <div class="apvo-notice-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#1e3a8a">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            Примечания и правила подачи обращений
+          </div>
+          <ul class="apvo-notice-list">
+            <li><strong>Срок рассмотрения:</strong> обращения рассматриваются руководством Палаты в течение 24–48 часов.</li>
+            <li><strong>Запрет на ООС (МГ):</strong> анкеты с оскорблениями, нецензурной лексикой или внеигровой информацией отклоняются.</li>
+            <li><strong>Юрисдикция:</strong> здесь решаются запросы консультаций, заявления на стажировку, а также разногласия по существу дела и ценам.</li>
+          </ul>
+        </div>
+
+        <div class="apvo-card">
+          <div class="apvo-section-head">
+            <h2 class="apvo-section-title">Анкета обращения в Адвокатскую Палату</h2>
+            <p class="apvo-section-desc">Заполните все обязательные поля для направления электронного документа в аппарат Палаты.</p>
+          </div>
+
+          <form id="apvo-form-appeal" class="apvo-form">
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-app-ic-name">Ваше Имя и Фамилия (IC)<span class="apvo-req">*</span></label>
+              <input type="text" id="apvo-app-ic-name" class="apvo-input" placeholder="Например: Иван Иванов" required>
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-app-phone">Игровой номер телефона (IC)<span class="apvo-req">*</span></label>
+              <input type="text" id="apvo-app-phone" class="apvo-input" placeholder="Например: 555-012" required>
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-app-type">Тип обращения<span class="apvo-req">*</span></label>
+              <select id="apvo-app-type" class="apvo-select" required>
+                <option value="Запрос юридической консультации">Запрос юридической консультации</option>
+                <option value="Заявление на вступление или стажировку">Заявление на вступление или стажировку</option>
+                <option value="Разногласия по делу или ценам">Разногласия по делу или ценам</option>
+                <option value="Иное обращение">Иное обращение</option>
+              </select>
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-app-body">Суть обращения<span class="apvo-req">*</span></label>
+              <textarea id="apvo-app-body" class="apvo-textarea" placeholder="Подробно изложите обстоятельства, цели и суть вашего обращения..." required></textarea>
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-app-proofs">Доказательства / Приложения (ссылка)</label>
+              <input type="text" id="apvo-app-proofs" class="apvo-input" placeholder="Ссылка на Imgur, Yapx, Google Drive или видеозапись">
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-checkbox-label">
+                <input type="checkbox" id="apvo-app-mg-check" class="apvo-checkbox" required>
+                <span>Подтверждаю отсутствие ООС-информации (МГ) в содержании анкеты<span class="apvo-req">*</span></span>
+              </label>
+            </div>
+
+            <div class="apvo-form-actions">
+              <button type="submit" class="apvo-btn-primary" id="apvo-app-submit-btn">Отправить анкету в Палату</button>
+              <div id="apvo-app-auth-lock" class="apvo-auth-lock" style="display: none;">
+                Для подачи обращения необходимо авторизоваться через Discord
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 2: Вопросы и ответы -->
+      <div id="tab-faq" class="apvo-tab-panel" role="tabpanel">
+        <div class="apvo-card">
+          <div class="apvo-section-head">
+            <h2 class="apvo-section-title">Задать открытый вопрос Палате</h2>
+            <p class="apvo-section-desc">Вопросы публикуются в открытой ленте. Официальный ответ дает руководство Палаты.</p>
+          </div>
+
+          <form id="apvo-form-question" class="apvo-form">
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-q-ic-name">Ваше Имя Фамилия (IC)<span class="apvo-req">*</span></label>
+              <input type="text" id="apvo-q-ic-name" class="apvo-input" placeholder="Имя Фамилия гражданина" required>
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-q-text">Ваш вопрос к Адвокатской Палате<span class="apvo-req">*</span></label>
+              <textarea id="apvo-q-text" class="apvo-textarea" placeholder="Сформулируйте ваш публичный вопрос..." required></textarea>
+            </div>
+
+            <div class="apvo-form-actions">
+              <button type="submit" class="apvo-btn-primary" id="apvo-q-submit-btn">Опубликовать вопрос</button>
+              <div id="apvo-q-auth-lock" class="apvo-auth-lock" style="display: none;">
+                Для подачи обращения необходимо авторизоваться через Discord
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="apvo-card">
+          <div class="apvo-section-head">
+            <h3 class="apvo-section-title">Публичная лента вопросов и ответов</h3>
+          </div>
+          <div id="apvo-faq-feed" class="apvo-feed">
+            <div style="text-align: center; color: #64748b; padding: 20px;">Загрузка вопросов...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Жалобы на адвокатов -->
+      <div id="tab-complaints" class="apvo-tab-panel" role="tabpanel">
+        <div class="apvo-notice apvo-notice-gold">
+          <div class="apvo-notice-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#d97706">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+            </svg>
+            Порядок и правила подачи жалоб (63-ФЗ и КПЭА)
+          </div>
+          <ul class="apvo-notice-list">
+            <li><strong>Назначение:</strong> принимаются жалобы на адвокатов и помощников адвоката от доверителей, стажёров, адвокатов и любых участников. Жалоба — не донос и не наказание, а повод для проверки квалификационной комиссией (КК).</li>
+            <li><strong>Что считается жалобой:</strong> действие или бездействие адвоката/помощника, нарушающее КПЭА, закон «Об адвокатской деятельности…» (63-ФЗ) или порядок палаты. Разногласия по существу дела, цены и «мне не понравилось» жалобой не являются — их решает открытая приёмная.</li>
+            <li><strong>Путь жалобы:</strong> приём → квалификационная комиссия (ст. 33 63-ФЗ) → заключение → совет палаты → взыскание (замечание, предупреждение, прекращение статуса).</li>
+            <li><strong>Адвокатская тайна (ст. 8 КПЭА):</strong> содержание жалобы и материалов не выносится за пределы каналов палаты. Обсуждать жалобу в общем чате, в личках и «по дружбе» строго запрещено.</li>
+            <li><strong>Публикация:</strong> жалоба подаётся строго по форме ниже. Без формы жалоба не рассматривается. Вопросы по форме задаются только в открытую приёмную.</li>
+          </ul>
+        </div>
+
+        <div class="apvo-card">
+          <div class="apvo-section-head">
+            <h2 class="apvo-section-title">Форма жалобы на адвоката / помощника адвоката</h2>
+            <p class="apvo-section-desc">Квалификационная комиссия Адвокатской Палаты Владимирской области</p>
+          </div>
+
+          <form id="apvo-form-complaint" class="apvo-form">
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-cmp-applicant">1. Заявитель (роль и Имя Фамилия IC)<span class="apvo-req">*</span></label>
+              <input type="text" id="apvo-cmp-applicant" class="apvo-input" placeholder="Например: Доверитель / Сергей Соколов" required>
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-cmp-target">2. На кого подаётся жалоба (Имя Фамилия IC, роль, реестровый номер)<span class="apvo-req">*</span></label>
+              <input type="text" id="apvo-cmp-target" class="apvo-input" placeholder="Например: Адвокат Дмитрий Морозов (реестр № 33/142)" required>
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-cmp-event">3. Событие (дата, место, конкретные действия или бездействие)<span class="apvo-req">*</span></label>
+              <textarea id="apvo-cmp-event" class="apvo-textarea" placeholder="Укажите когда, где и что именно произошло..." required></textarea>
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-cmp-violation">4. Нарушение (пункт КПЭА / статья 63-ФЗ / порядок палаты или своими словами)<span class="apvo-req">*</span></label>
+              <textarea id="apvo-cmp-violation" class="apvo-textarea" placeholder="Опишите, какую норму нарушил субъект (если не знаете статью — своими словами, комиссия квалифицирует)" required></textarea>
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-cmp-proofs">5. Доказательства (ссылки на скриншоты, сообщения, имена свидетелей)</label>
+              <input type="text" id="apvo-cmp-proofs" class="apvo-input" placeholder="Ссылки на материалы / список свидетелей">
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-cmp-previous">6. Обращались ли ранее (да/нет; если да — куда и какой ответ)<span class="apvo-req">*</span></label>
+              <input type="text" id="apvo-cmp-previous" class="apvo-input" placeholder="Например: Нет / Обращался к заведующему консультацией..." required>
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-cmp-request">7. Просьба заявителя (проверка, разъяснение, дисциплинарная мера)<span class="apvo-req">*</span></label>
+              <input type="text" id="apvo-cmp-request" class="apvo-input" placeholder="Провести дисциплинарную проверку действий адвоката..." required>
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-label" for="apvo-cmp-sign">8. Дата и подпись (IC)<span class="apvo-req">*</span></label>
+              <input type="text" id="apvo-cmp-sign" class="apvo-input" placeholder="Например: 14.10.2026 // С. Соколов" required>
+            </div>
+
+            <div class="apvo-field">
+              <label class="apvo-checkbox-label">
+                <input type="checkbox" id="apvo-cmp-secret-check" class="apvo-checkbox" required>
+                <span><strong>Тайна:</strong> подтверждаю, что содержание жалобы и материалов не выносится за пределы каналов палаты (ст. 8 КПЭА)<span class="apvo-req">*</span></span>
+              </label>
+            </div>
+
+            <div class="apvo-form-actions">
+              <button type="submit" class="apvo-btn-primary" id="apvo-cmp-submit-btn">Направить жалобу в Квалификационную комиссию</button>
+              <div id="apvo-cmp-auth-lock" class="apvo-auth-lock" style="display: none;">
+                Для подачи обращения необходимо авторизоваться через Discord
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 4: Мои обращения -->
+      <div id="tab-my" class="apvo-tab-panel" role="tabpanel">
+        <div class="apvo-card">
+          <div class="apvo-section-head">
+            <h2 class="apvo-section-title">Мои поданные обращения и жалобы</h2>
+            <p class="apvo-section-desc">Здесь отображаются все направленные вами документы, их текущий статус рассмотрения и официальные ответы руководства Палаты.</p>
+          </div>
+
+          <div id="apvo-my-items" class="apvo-table-list">
+            <div style="text-align: center; color: #64748b; padding: 20px;">Загрузка ваших обращений...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Кабинет Президента АПВО (ADMIN) -->
+      <div id="tab-admin" class="apvo-tab-panel" role="tabpanel">
+        <div class="apvo-notice apvo-notice-gold">
+          <div class="apvo-notice-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#d97706">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            Панель управления Президента Адвокатской Палаты Владимирской области
+          </div>
+          <p style="margin: 0; font-size: 13.5px; color: #78350f;">
+            Вам доступен полный реестр входящих обращений и жалоб квалификационной комиссии. Вы можете менять процессуальный статус, публиковать официальные решения и генерировать протоколы для каналов Discord.
+          </p>
+        </div>
+
+        <div class="apvo-card">
+          <div class="apvo-section-head">
+            <h2 class="apvo-section-title">Реестр всех обращений и жалоб Палаты</h2>
+            <p class="apvo-section-desc">Администрирование заявлений граждан, доверителей и стажёров</p>
+          </div>
+
+          <div id="apvo-admin-items" class="apvo-table-list">
+            <div style="text-align: center; color: #64748b; padding: 20px;">Загрузка реестра Палаты...</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="apvo-footer">
+    <div class="apvo-container">
+      <p style="margin: 0; font-weight: 600;">© 2026 Адвокатская Палата Владимирской области (АПВО). Проект Суздаль RP</p>
+      <div class="apvo-footer-sub">Система электронного документооборота и дисциплинарного производства</div>
+    </div>
+  </footer>
+</section>
+
+2. Стили оформления (CSS):
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background-color: #f1f5f9; color: #1e293b;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column;
+}
+.apvo-wrap { width: 100%; flex: 1 0 auto; }
+.apvo-container { max-width: 1170px; margin: 0 auto; padding: 0 20px; }
+.apvo-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff; border-bottom: 3px solid #d97706; padding: 24px 0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+}
+.apvo-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.apvo-brand { display: flex; align-items: center; gap: 16px; }
+.apvo-emblem {
+  width: 64px; height: 64px; background: #ffffff; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #d97706; box-shadow: 0 2px 8px rgba(0,0,0,0.25); flex-shrink: 0;
+}
+.apvo-emblem svg { width: 38px; height: 38px; fill: #1e3a8a; }
+.apvo-titles { display: flex; flex-direction: column; }
+.apvo-subtitle { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #f59e0b; font-weight: 700; margin-bottom: 2px; }
+.apvo-title { font-size: 20px; font-weight: 800; margin: 0; color: #ffffff; letter-spacing: -0.3px; }
+.apvo-rp-badge { font-size: 12px; color: #cbd5e1; font-weight: 500; }
+.apvo-auth-zone { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.apvo-btn-discord {
+  display: inline-flex; align-items: center; gap: 10px; background: #5865f2; color: #ffffff;
+  border: 1px solid #4752c4; padding: 10px 18px; font-size: 14px; font-weight: 600;
+  border-radius: 8px; cursor: pointer; transition: all 0.2s ease; text-decoration: none;
+}
+.apvo-btn-discord:hover { background: #4752c4; box-shadow: 0 4px 12px rgba(88, 101, 242, 0.4); }
+.apvo-vpn-note { font-size: 10.5px; color: #94a3b8; max-width: 250px; text-align: right; line-height: 1.3; }
+.apvo-user-profile {
+  display: flex; align-items: center; gap: 12px; background: rgba(255, 255, 255, 0.1);
+  padding: 6px 14px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.apvo-avatar { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #d97706; object-fit: cover; background: #1e293b; }
+.apvo-user-meta { display: flex; flex-direction: column; }
+.apvo-user-name { font-size: 14px; font-weight: 700; color: #ffffff; }
+.apvo-role-tag { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; display: inline-block; margin-top: 2px; }
+.apvo-role-admin { background: #d97706; color: #ffffff; }
+.apvo-role-user { background: #334155; color: #94a3b8; }
+.apvo-btn-logout {
+  background: transparent; color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; transition: all 0.2s; margin-left: 6px;
+}
+.apvo-btn-logout:hover { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border-color: #ef4444; }
+.apvo-nav-bar { background: #ffffff; border-bottom: 1px solid #cbd5e1; position: relative; z-index: 2; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.apvo-nav-list { display: flex; gap: 4px; overflow-x: auto; padding: 6px 0; }
+.apvo-nav-btn {
+  background: none; border: none; padding: 12px 18px; font-size: 14px; font-weight: 600; color: #475569;
+  cursor: pointer; border-radius: 6px; white-space: nowrap; transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+}
+.apvo-nav-btn:hover { color: #1e3a8a; background: #f1f5f9; }
+.apvo-nav-btn.apvo-active { color: #1e3a8a; background: #e0e7ff; border-bottom: 2px solid #1e3a8a; }
+.apvo-nav-badge { background: #d97706; color: #ffffff; font-size: 10px; padding: 2px 6px; border-radius: 10px; font-weight: 700; }
+.apvo-main { padding: 32px 0 60px; }
+.apvo-tab-panel { display: none; }
+.apvo-tab-panel.apvo-active { display: block; }
+.apvo-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 24px; }
+.apvo-notice { background: #f8fafc; border-left: 4px solid #1e3a8a; padding: 20px 24px; border-radius: 6px; margin-bottom: 24px; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+.apvo-notice-gold { border-left-color: #d97706; background: #fffbeb; }
+.apvo-notice-title { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.apvo-notice-list { margin: 0; padding-left: 20px; font-size: 13.5px; color: #334155; }
+.apvo-notice-list li { margin-bottom: 8px; }
+.apvo-section-head { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
+.apvo-section-title { font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 6px; }
+.apvo-section-desc { font-size: 14px; color: #64748b; margin: 0; }
+.apvo-form { display: flex; flex-direction: column; gap: 18px; }
+.apvo-field { display: flex; flex-direction: column; gap: 6px; }
+.apvo-label { font-size: 13.5px; font-weight: 600; color: #1e293b; }
+.apvo-req { color: #dc2626; margin-left: 2px; }
+.apvo-input, .apvo-select, .apvo-textarea {
+  width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;
+  font-family: inherit; color: #0f172a; background: #ffffff; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.apvo-input:focus, .apvo-select:focus, .apvo-textarea:focus { outline: none; border-color: #1e3a8a; box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15); }
+.apvo-textarea { resize: vertical; min-height: 110px; }
+.apvo-checkbox-label { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: #334155; cursor: pointer; }
+.apvo-checkbox { margin-top: 3px; cursor: pointer; accent-color: #1e3a8a; width: 16px; height: 16px; }
+.apvo-btn-primary {
+  background: #1e3a8a; color: #ffffff; border: none; padding: 13px 26px; font-size: 14.5px; font-weight: 700;
+  border-radius: 6px; cursor: pointer; transition: all 0.2s; align-self: flex-start; box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+}
+.apvo-btn-primary:hover { background: #172554; }
+.apvo-auth-lock { background: #f1f5f9; border: 1px dashed #94a3b8; padding: 20px; border-radius: 8px; text-align: center; color: #475569; font-weight: 600; font-size: 14px; }
+.apvo-feed { display: flex; flex-direction: column; gap: 18px; margin-top: 24px; }
+.apvo-feed-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+.apvo-feed-author-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+.apvo-author-info { display: flex; align-items: center; gap: 10px; }
+.apvo-author-avatar { width: 34px; height: 34px; border-radius: 50%; background: #cbd5e1; }
+.apvo-author-name { font-size: 13.5px; font-weight: 700; color: #0f172a; }
+.apvo-author-sub { font-size: 12px; color: #64748b; }
+.apvo-status-pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+.apvo-status-wait { background: #fef3c7; color: #92400e; }
+.apvo-status-done { background: #dcfce7; color: #166534; }
+.apvo-feed-body { font-size: 14px; color: #1e293b; margin-bottom: 14px; line-height: 1.6; }
+.apvo-official-answer { background: #f0fdf4; border-left: 3px solid #16a34a; padding: 14px 18px; border-radius: 4px; margin-top: 14px; }
+.apvo-answer-tag { font-size: 12px; font-weight: 800; color: #15803d; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+.apvo-answer-text { font-size: 13.5px; color: #14532d; line-height: 1.5; }
+.apvo-admin-actions { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cbd5e1; display: flex; flex-direction: column; gap: 8px; }
+.apvo-btn-sm { padding: 6px 14px; font-size: 12px; font-weight: 600; border-radius: 4px; cursor: pointer; border: none; transition: all 0.2s; }
+.apvo-btn-danger { background: #ef4444; color: #ffffff; }
+.apvo-btn-danger:hover { background: #dc2626; }
+.apvo-btn-gold { background: #d97706; color: #ffffff; }
+.apvo-btn-gold:hover { background: #b45309; }
+.apvo-btn-copy { background: #475569; color: #ffffff; }
+.apvo-btn-copy:hover { background: #334155; }
+.apvo-table-list { display: flex; flex-direction: column; gap: 16px; }
+.apvo-item-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 22px; }
+.apvo-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.apvo-item-type { font-size: 12px; font-weight: 700; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.5px; }
+.apvo-item-title { font-size: 16px; font-weight: 800; color: #0f172a; margin: 2px 0 4px; }
+.apvo-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; background: #f8fafc; padding: 12px 16px; border-radius: 6px; font-size: 13px; }
+.apvo-grid-item { display: flex; flex-direction: column; }
+.apvo-grid-k { color: #64748b; font-weight: 600; }
+.apvo-grid-v { color: #0f172a; font-weight: 700; }
+.apvo-footer { background: #0f172a; color: #94a3b8; padding: 28px 0; border-top: 3px solid #1e3a8a; text-align: center; font-size: 13px; margin-top: auto; }
+.apvo-footer-sub { margin-top: 4px; font-size: 11.5px; color: #64748b; }
+.apvo-toast { padding: 12px 18px; border-radius: 6px; font-size: 13.5px; font-weight: 600; margin-bottom: 16px; display: none; }
+.apvo-toast-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.apvo-toast-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+@media (max-width: 768px) {
+  .apvo-header-row { flex-direction: column; align-items: flex-start; }
+  .apvo-auth-zone { align-items: flex-start; width: 100%; }
+  .apvo-vpn-note { text-align: left; }
+  .apvo-nav-list { padding: 4px 0; }
+  .apvo-card { padding: 20px 16px; }
+}
+const SUPABASE_URL = 'https://gvsjuhvbxjwikdwtxvee.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd2c2p1aHZieGp3aWtkd3R4dmVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMjIzNzcsImV4cCI6MjExMzg5ODM3N30.IvETAFKiUbWKnqBFLzTZkkF95omWLPZCe1vSnQla3cg';
+const ADMIN_DISCORD_ID = '1491791563313905775';
+
+let sbClient = null;
+let currentUser = null;
+let currentProfile = null;
+
+const showToast = (text, isError = false) => {
+  const toast = document.getElementById('apvo-toast-msg');
+  if (!toast) return;
+  toast.textContent = text;
+  toast.className = 'apvo-toast ' + (isError ? 'apvo-toast-error' : 'apvo-toast-success');
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 4500);
+};
+
+const initSupabase = () => {
+  if (window.supabase && window.supabase.createClient) {
+    sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+    checkSession();
+  } else {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    script.onload = () => {
+      sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+      checkSession();
+    };
+    document.head.appendChild(script);
+  }
+};
+
+const switchTab = (tabId) => {
+  document.querySelectorAll('.apvo-nav-btn').forEach((btn) => {
+    btn.classList.toggle('apvo-active', btn.getAttribute('data-tab') === tabId);
+  });
+  document.querySelectorAll('.apvo-tab-panel').forEach((p) => {
+    p.classList.toggle('apvo-active', p.id === tabId);
+  });
+  if (tabId === 'tab-faq') loadFaqFeed();
+  if (tabId === 'tab-my') loadMyItems();
+  if (tabId === 'tab-admin') loadAdminItems();
+};
+
+const extractDiscordId = (user) => {
+  if (!user) return '';
+  if (user.identities && user.identities.length) {
+    const disc = user.identities.find((id) => id.provider === 'discord');
+    if (disc) {
+      if (disc.id) return String(disc.id);
+      if (disc.identity_data && disc.identity_data.provider_id) return String(disc.identity_data.provider_id);
+      if (disc.identity_data && disc.identity_data.sub) return String(disc.identity_data.sub);
+    }
+  }
+  if (user.user_metadata) {
+    if (user.user_metadata.provider_id) return String(user.user_metadata.provider_id);
+    if (user.user_metadata.sub) return String(user.user_metadata.sub);
+  }
+  return '';
+};
+
+const syncProfile = async (user) => {
+  const discordId = extractDiscordId(user);
+  const meta = user.user_metadata || {};
+  const nickname = meta.full_name || meta.name || meta.preferred_username || 'Гражданин';
+  const avatar = meta.avatar_url || meta.picture || 'https://cdn.discordapp.com/embed/avatars/0.png';
+  const role = (discordId === ADMIN_DISCORD_ID) ? 'admin' : 'user';
+
+  currentProfile = {
+    user_id: user.id, discord_id: discordId, nickname: nickname, avatar_url: avatar, role: role
+  };
+
+  try {
+    await sbClient.from('profiles').upsert({
+      id: user.id, user_id: user.id, discord_id: discordId, nickname: nickname, avatar_url: avatar, role: role
+    }, { onConflict: 'id' });
+  } catch (err) {
+    console.error('Profile upsert error:', err);
+  }
+
+  renderAuthUI();
+};
+
+const renderAuthUI = () => {
+  const guestBlock = document.getElementById('apvo-guest-block');
+  const userBlock = document.getElementById('apvo-user-block');
+  const avatarEl = document.getElementById('apvo-user-avatar');
+  const nameEl = document.getElementById('apvo-user-name');
+  const badgeEl = document.getElementById('apvo-role-badge');
+  const myNav = document.getElementById('apvo-nav-my');
+  const adminNav = document.getElementById('apvo-nav-admin');
+
+  const appSubmitBtn = document.getElementById('apvo-app-submit-btn');
+  const appAuthLock = document.getElementById('apvo-app-auth-lock');
+  const qSubmitBtn = document.getElementById('apvo-q-submit-btn');
+  const qAuthLock = document.getElementById('apvo-q-auth-lock');
+  const cmpSubmitBtn = document.getElementById('apvo-cmp-submit-btn');
+  const cmpAuthLock = document.getElementById('apvo-cmp-auth-lock');
+
+  if (currentUser && currentProfile) {
+    if (guestBlock) guestBlock.style.display = 'none';
+    if (userBlock) userBlock.style.display = 'flex';
+    if (avatarEl) avatarEl.src = currentProfile.avatar_url;
+    if (nameEl) nameEl.textContent = currentProfile.nickname;
+
+    if (badgeEl) {
+      if (currentProfile.role === 'admin') {
+        badgeEl.textContent = 'Президент АПВО';
+        badgeEl.className = 'apvo-role-tag apvo-role-admin';
+      } else {
+        badgeEl.textContent = 'Пользователь';
+        badgeEl.className = 'apvo-role-tag apvo-role-user';
+      }
+    }
+
+    if (myNav) myNav.style.display = 'inline-flex';
+    if (adminNav) adminNav.style.display = (currentProfile.role === 'admin') ? 'inline-flex' : 'none';
+
+    if (appSubmitBtn) appSubmitBtn.style.display = 'inline-block';
+    if (appAuthLock) appAuthLock.style.display = 'none';
+    if (qSubmitBtn) qSubmitBtn.style.display = 'inline-block';
+    if (qAuthLock) qAuthLock.style.display = 'none';
+    if (cmpSubmitBtn) cmpSubmitBtn.style.display = 'inline-block';
+    if (cmpAuthLock) cmpAuthLock.style.display = 'none';
+  } else {
+    if (guestBlock) guestBlock.style.display = 'block';
+    if (userBlock) userBlock.style.display = 'none';
+    if (myNav) myNav.style.display = 'none';
+    if (adminNav) adminNav.style.display = 'none';
+
+    if (appSubmitBtn) appSubmitBtn.style.display = 'none';
+    if (appAuthLock) appAuthLock.style.display = 'block';
+    if (qSubmitBtn) qSubmitBtn.style.display = 'none';
+    if (qAuthLock) qAuthLock.style.display = 'block';
+    if (cmpSubmitBtn) cmpSubmitBtn.style.display = 'none';
+    if (cmpAuthLock) cmpAuthLock.style.display = 'block';
+  }
+};
+
+const checkSession = async () => {
+  if (!sbClient) return;
+  const { data: { session } } = await sbClient.auth.getSession();
+  if (session && session.user) {
+    currentUser = session.user;
+    await syncProfile(currentUser);
+  } else {
+    currentUser = null; currentProfile = null;
+    renderAuthUI();
+  }
+
+  sbClient.auth.onAuthStateChange(async (event, session) => {
+    if (session && session.user) {
+      currentUser = session.user;
+      await syncProfile(currentUser);
+    } else {
+      currentUser = null; currentProfile = null;
+      renderAuthUI();
+    }
+  });
+
+  loadFaqFeed();
+};
+
+const handleLogin = async () => {
+  if (!sbClient) return;
+  const cleanUrl = window.location.href.split('#')[0];
+  const { error } = await sbClient.auth.signInWithOAuth({
+    provider: 'discord',
+    options: { redirectTo: cleanUrl }
+  });
+  if (error) showToast('Ошибка авторизации Discord: ' + error.message, true);
+};
+
+const handleLogout = async () => {
+  if (!sbClient) return;
+  await sbClient.auth.signOut();
+  currentUser = null; currentProfile = null;
+  renderAuthUI();
+  switchTab('tab-appeals');
+  showToast('Вы вышли из учетной записи.');
+};
+
+const handleAppealSubmit = async (e) => {
+  e.preventDefault();
+  if (!currentUser || !currentProfile) {
+    showToast('Для подачи обращения необходимо войти через Discord', true);
+    return;
+  }
+
+  const icName = document.getElementById('apvo-app-ic-name').value.trim();
+  const phone = document.getElementById('apvo-app-phone').value.trim();
+  const type = document.getElementById('apvo-app-type').value;
+  const body = document.getElementById('apvo-app-body').value.trim();
+  const proofs = document.getElementById('apvo-app-proofs').value.trim();
+  const mgChecked = document.getElementById('apvo-app-mg-check').checked;
+
+  if (!mgChecked) {
+    showToast('Необходимо подтвердить отсутствие ООС-информации', true);
+    return;
+  }
+
+  const submitBtn = document.getElementById('apvo-app-submit-btn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Отправка...';
+
+  try {
+    const { error } = await sbClient.from('appeals').insert([{
+      user_id: currentUser.id,
+      discord_id: currentProfile.discord_id,
+      discord_name: currentProfile.nickname,
+      avatar_url: currentProfile.avatar_url,
+      ic_name: icName,
+      phone: phone,
+      appeal_type: type,
+      body: body,
+      proofs: proofs,
+      status: 'На рассмотрении',
+      created_at: new Date().toISOString()
+    }]);
+
+    if (error) throw error;
+    showToast('Анкета успешно подана и передана руководству Палаты!');
+    document.getElementById('apvo-form-appeal').reset();
+  } catch (err) {
+    showToast('Ошибка при отправке анкеты: ' + err.message, true);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Отправить анкету в Палату';
+  }
+};
+
+const handleQuestionSubmit = async (e) => {
+  e.preventDefault();
+  if (!currentUser || !currentProfile) {
+    showToast('Для публикации вопроса авторизуйтесь через Discord', true);
+    return;
+  }
+
+  const icName = document.getElementById('apvo-q-ic-name').value.trim();
+  const question = document.getElementById('apvo-q-text').value.trim();
+
+  const submitBtn = document.getElementById('apvo-q-submit-btn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Публикация...';
+
+  try {
+    const { error } = await sbClient.from('questions').insert([{
+      user_id: currentUser.id,
+      discord_id: currentProfile.discord_id,
+      discord_name: currentProfile.nickname,
+      avatar_url: currentProfile.avatar_url,
+      ic_name: icName,
+      question: question,
+      status: 'Ожидает ответа',
+      created_at: new Date().toISOString()
+    }]);
+
+    if (error) throw error;
+    showToast('Ваш вопрос успешно опубликован!');
+    document.getElementById('apvo-form-question').reset();
+    loadFaqFeed();
+  } catch (err) {
+    showToast('Ошибка при публикации вопроса: ' + err.message, true);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Опубликовать вопрос';
+  }
+};
+
+const handleComplaintSubmit = async (e) => {
+  e.preventDefault();
+  if (!currentUser || !currentProfile) {
+    showToast('Для подачи жалобы авторизуйтесь через Discord', true);
+    return;
+  }
+
+  const applicant = document.getElementById('apvo-cmp-applicant').value.trim();
+  const target = document.getElementById('apvo-cmp-target').value.trim();
+  const event = document.getElementById('apvo-cmp-event').value.trim();
+  const violation = document.getElementById('apvo-cmp-violation').value.trim();
+  const proofs = document.getElementById('apvo-cmp-proofs').value.trim();
+  const previous = document.getElementById('apvo-cmp-previous').value.trim();
+  const request = document.getElementById('apvo-cmp-request').value.trim();
+  const sign = document.getElementById('apvo-cmp-sign').value.trim();
+  const secretCheck = document.getElementById('apvo-cmp-secret-check').checked;
+
+  if (!secretCheck) {
+    showToast('Требуется подтвердить соблюдение адвокатской тайны (ст. 8 КПЭА)', true);
+    return;
+  }
+
+  const submitBtn = document.getElementById('apvo-cmp-submit-btn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Направление жалобы...';
+
+  try {
+    const { error } = await sbClient.from('complaints').insert([{
+      user_id: currentUser.id,
+      discord_id: currentProfile.discord_id,
+      discord_name: currentProfile.nickname,
+      avatar_url: currentProfile.avatar_url,
+      applicant: applicant,
+      target: target,
+      event: event,
+      violation: violation,
+      proofs: proofs,
+      previous: previous,
+      request: request,
+      signature: sign,
+      status: 'На проверке в КК',
+      created_at: new Date().toISOString()
+    }]);
+
+    if (error) throw error;
+    showToast('Жалоба направлена в Квалификационную комиссию АПВО!');
+    document.getElementById('apvo-form-complaint').reset();
+  } catch (err) {
+    showToast('Ошибка при подаче жалобы: ' + err.message, true);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Направить жалобу в Квалификационную комиссию';
+  }
+};
+
+const loadFaqFeed = async () => {
+  const feed = document.getElementById('apvo-faq-feed');
+  if (!feed || !sbClient) return;
+
+  try {
+    const { data: questions, error } = await sbClient
+      .from('questions').select('*').order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    if (!questions || questions.length === 0) {
+      feed.innerHTML = '<div style="text-align: center; color: #64748b; padding: 20px;">Вопросов пока нет. Будьте первыми!</div>';
+      return;
+    }
+
+    const isAdmin = currentProfile && currentProfile.role === 'admin';
+    let html = '';
+
+    questions.forEach((q) => {
+      const isDone = q.answer && q.answer.trim().length > 0;
+      const dateStr = new Date(q.created_at).toLocaleDateString('ru-RU', {
+        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+
+      html += `
+        <article class="apvo-feed-item" data-qid="${q.id}">
+          <div class="apvo-feed-author-row">
+            <div class="apvo-author-info">
+              <img src="${q.avatar_url || 'https://cdn.discordapp.com/embed/avatars/0.png'}" class="apvo-author-avatar" alt="Avatar">
+              <div>
+                <div class="apvo-author-name">${q.ic_name || 'Гражданин'} <span style="font-size: 11px; color:#64748b;">(@${q.discord_name || 'discord'})</span></div>
+                <div class="apvo-author-sub">${dateStr}</div>
+              </div>
+            </div>
+            <span class="apvo-status-pill ${isDone ? 'apvo-status-done' : 'apvo-status-wait'}">
+              ${isDone ? 'Ответ получен' : 'Ожидает ответа'}
+            </span>
+          </div>
+          <div class="apvo-feed-body">${q.question}</div>
+          ${isDone ? `
+            <div class="apvo-official-answer">
+              <div class="apvo-answer-tag">Официальный ответ Президента АПВО</div>
+              <div class="apvo-answer-text">${q.answer}</div>
+            </div>
+          ` : ''}
+          ${isAdmin ? `
+            <div class="apvo-admin-actions">
+              <textarea class="apvo-textarea apvo-admin-reply-input" placeholder="Написать официальный ответ..." style="min-height: 70px;">${q.answer || ''}</textarea>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="apvo-btn-sm apvo-btn-gold apvo-q-reply-btn" data-qid="${q.id}">Опубликовать ответ</button>
+                <button type="button" class="apvo-btn-sm apvo-btn-danger apvo-q-del-btn" data-qid="${q.id}">Удалить вопрос</button>
+              </div>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    });
+
+    feed.innerHTML = html;
+
+    if (isAdmin) {
+      feed.querySelectorAll('.apvo-q-reply-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const qid = btn.getAttribute('data-qid');
+          const item = btn.closest('.apvo-feed-item');
+          const input = item.querySelector('.apvo-admin-reply-input');
+          const answerText = input.value.trim();
+          if (!answerText) { showToast('Введите текст ответа', true); return; }
+          btn.disabled = true;
+          const { error: ansErr } = await sbClient.from('questions').update({
+            answer: answerText, status: 'Ответ получен'
+          }).eq('id', qid);
+          btn.disabled = false;
+          if (ansErr) showToast('Ошибка сохранения: ' + ansErr.message, true);
+          else { showToast('Официальный ответ опубликован!'); loadFaqFeed(); }
+        });
+      });
+
+      feed.querySelectorAll('.apvo-q-del-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const qid = btn.getAttribute('data-qid');
+          btn.disabled = true;
+          const { error: delErr } = await sbClient.from('questions').delete().eq('id', qid);
+          if (delErr) showToast('Ошибка удаления: ' + delErr.message, true);
+          else { showToast('Вопрос удален.'); loadFaqFeed(); }
+        });
+      });
+    }
+  } catch (err) {
+    feed.innerHTML = `<div style="color: #dc2626; padding: 20px;">Ошибка загрузки ленты: ${err.message}</div>`;
+  }
+};
+
+const loadMyItems = async () => {
+  const container = document.getElementById('apvo-my-items');
+  if (!container || !sbClient || !currentUser) return;
+
+  container.innerHTML = '<div style="text-align: center; color: #64748b; padding: 20px;">Загрузка обращений...</div>';
+
+  try {
+    const [appealsRes, complaintsRes] = await Promise.all([
+      sbClient.from('appeals').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false }),
+      sbClient.from('complaints').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false })
+    ]);
+
+    const appeals = appealsRes.data || [];
+    const complaints = complaintsRes.data || [];
+
+    if (appeals.length === 0 && complaints.length === 0) {
+      container.innerHTML = '<div style="text-align: center; color: #64748b; padding: 20px;">У вас пока нет поданных обращений или жалоб.</div>';
+      return;
+    }
+
+    let html = '';
+
+    appeals.forEach((a) => {
+      const d = new Date(a.created_at).toLocaleDateString('ru-RU');
+      html += `
+        <div class="apvo-item-card">
+          <div class="apvo-item-head">
+            <div>
+              <span class="apvo-item-type">Анкета приёмной • ${a.appeal_type}</span>
+              <h3 class="apvo-item-title">Обращение от ${a.ic_name}</h3>
+              <span style="font-size: 12px; color: #64748b;">Дата подачи: ${d}</span>
+            </div>
+            <span class="apvo-status-pill apvo-status-wait">${a.status || 'На рассмотрении'}</span>
+          </div>
+          <p style="font-size: 14px; margin-bottom: 10px;">${a.body}</p>
+          ${a.response ? `
+            <div class="apvo-official-answer">
+              <div class="apvo-answer-tag">Решение / Ответ Палаты</div>
+              <div class="apvo-answer-text">${a.response}</div>
+            </div>
+          ` : '<div style="font-size: 12.5px; color: #94a3b8; font-style: italic;">Ожидает рассмотрения аппаратом Палаты...</div>'}
+        </div>
+      `;
+    });
+
+    complaints.forEach((c) => {
+      const d = new Date(c.created_at).toLocaleDateString('ru-RU');
+      html += `
+        <div class="apvo-item-card" style="border-left: 4px solid #d97706;">
+          <div class="apvo-item-head">
+            <div>
+              <span class="apvo-item-type" style="color: #d97706;">Дисциплинарная жалоба (КК)</span>
+              <h3 class="apvo-item-title">В отношении: ${c.target}</h3>
+              <span style="font-size: 12px; color: #64748b;">Заявитель: ${c.applicant} • Подано: ${d}</span>
+            </div>
+            <span class="apvo-status-pill apvo-status-wait">${c.status || 'На проверке в КК'}</span>
+          </div>
+          <div class="apvo-grid-2">
+            <div class="apvo-grid-item"><span class="apvo-grid-k">Событие</span><span class="apvo-grid-v">${c.event}</span></div>
+            <div class="apvo-grid-item"><span class="apvo-grid-k">Нарушение</span><span class="apvo-grid-v">${c.violation}</span></div>
+          </div>
+          ${c.response ? `
+            <div class="apvo-official-answer">
+              <div class="apvo-answer-tag">Заключение КК / Решение Совета</div>
+              <div class="apvo-answer-text">${c.response}</div>
+            </div>
+          ` : '<div style="font-size: 12.5px; color: #94a3b8; font-style: italic;">Жалоба находится в производстве Квалификационной комиссии...</div>'}
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+  } catch (err) {
+    container.innerHTML = `<div style="color: #dc2626; padding: 20px;">Ошибка загрузки: ${err.message}</div>`;
+  }
+};
+
+const loadAdminItems = async () => {
+  const container = document.getElementById('apvo-admin-items');
+  if (!container || !sbClient || !currentProfile || currentProfile.role !== 'admin') return;
+
+  container.innerHTML = '<div style="text-align: center; color: #64748b; padding: 20px;">Загрузка реестра Палаты...</div>';
+
+  try {
+    const [appealsRes, complaintsRes] = await Promise.all([
+      sbClient.from('appeals').select('*').order('created_at', { ascending: false }),
+      sbClient.from('complaints').select('*').order('created_at', { ascending: false })
+    ]);
+
+    const appeals = appealsRes.data || [];
+    const complaints = complaintsRes.data || [];
+
+    if (appeals.length === 0 && complaints.length === 0) {
+      container.innerHTML = '<div style="text-align: center; color: #64748b; padding: 20px;">В реестре пока нет входящих записей.</div>';
+      return;
+    }
+
+    let html = '';
+
+    complaints.forEach((c) => {
+      const d = new Date(c.created_at).toLocaleDateString('ru-RU');
+      html += `
+        <div class="apvo-item-card" style="border-left: 4px solid #d97706;" data-type="complaint" data-id="${c.id}">
+          <div class="apvo-item-head">
+            <div>
+              <span class="apvo-item-type" style="color: #d97706;">Жалоба в КК (ст. 33 63-ФЗ)</span>
+              <h3 class="apvo-item-title">На: ${c.target}</h3>
+              <div style="font-size: 12.5px; color: #475569;">
+                Заявитель: <strong>${c.applicant}</strong> | Discord: <span style="color:#5865f2;">@${c.discord_name}</span> (ID: ${c.discord_id || '—'}) | Дата: ${d}
+              </div>
+            </div>
+            <div>
+              <select class="apvo-select apvo-admin-status-sel" data-type="complaint" data-id="${c.id}" style="width: auto; font-weight:700;">
+                <option value="На проверке в КК" ${c.status === 'На проверке в КК' ? 'selected' : ''}>На проверке в КК</option>
+                <option value="На рассмотрении" ${c.status === 'На рассмотрении' ? 'selected' : ''}>На рассмотрении</option>
+                <option value="Передано в Совет Палаты" ${c.status === 'Передано в Совет Палаты' ? 'selected' : ''}>Передано в Совет Палаты</option>
+                <option value="Удовлетворено" ${c.status === 'Удовлетворено' ? 'selected' : ''}>Удовлетворено</option>
+                <option value="Отклонено" ${c.status === 'Отклонено' ? 'selected' : ''}>Отклонено</option>
+              </select>
+            </div>
+          </div>
+          <div class="apvo-grid-2">
+            <div class="apvo-grid-item"><span class="apvo-grid-k">Событие</span><span class="apvo-grid-v">${c.event}</span></div>
+            <div class="apvo-grid-item"><span class="apvo-grid-k">Нарушение</span><span class="apvo-grid-v">${c.violation}</span></div>
+            <div class="apvo-grid-item"><span class="apvo-grid-k">Доказательства</span><span class="apvo-grid-v">${c.proofs || 'Нет ссылок'}</span></div>
+            <div class="apvo-grid-item"><span class="apvo-grid-k">Просьба</span><span class="apvo-grid-v">${c.request}</span></div>
+          </div>
+          <div style="margin-top: 10px;">
+            <label class="apvo-label">Официальное решение / Резолюция Президиума:</label>
+            <textarea class="apvo-textarea apvo-admin-res-text" placeholder="Введите заключение комиссии или решение..." style="min-height: 80px;">${c.response || ''}</textarea>
+          </div>
+          <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+            <button type="button" class="apvo-btn-sm apvo-btn-gold apvo-save-complaint-btn" data-id="${c.id}">Сохранить решение</button>
+            <button type="button" class="apvo-btn-sm apvo-btn-copy apvo-copy-complaint-btn" data-id="${c.id}">Скопировать для Discord</button>
+          </div>
+        </div>
+      `;
+    });
+
+    appeals.forEach((a) => {
+      const d = new Date(a.created_at).toLocaleDateString('ru-RU');
+      html += `
+        <div class="apvo-item-card" data-type="appeal" data-id="${a.id}">
+          <div class="apvo-item-head">
+            <div>
+              <span class="apvo-item-type">Анкета приёмной • ${a.appeal_type}</span>
+              <h3 class="apvo-item-title">${a.ic_name} (тел: ${a.phone})</h3>
+              <div style="font-size: 12.5px; color: #475569;">
+                Discord: <span style="color:#5865f2;">@${a.discord_name}</span> (ID: ${a.discord_id || '—'}) | Дата: ${d}
+              </div>
+            </div>
+            <div>
+              <select class="apvo-select apvo-admin-status-sel" data-type="appeal" data-id="${a.id}" style="width: auto; font-weight:700;">
+                <option value="На рассмотрении" ${a.status === 'На рассмотрении' ? 'selected' : ''}>На рассмотрении</option>
+                <option value="На проверке в КК" ${a.status === 'На проверке в КК' ? 'selected' : ''}>На проверке в КК</option>
+                <option value="Передано в Совет Палаты" ${a.status === 'Передано в Совет Палаты' ? 'selected' : ''}>Передано в Совет Палаты</option>
+                <option value="Удовлетворено" ${a.status === 'Удовлетворено' ? 'selected' : ''}>Удовлетворено</option>
+                <option value="Отклонено" ${a.status === 'Отклонено' ? 'selected' : ''}>Отклонено</option>
+              </select>
+            </div>
+          </div>
+          <p style="font-size: 14px; margin-bottom: 8px;"><strong>Суть:</strong> ${a.body}</p>
+          ${a.proofs ? `<p style="font-size: 13px; color: #1e3a8a;"><strong>Приложения:</strong> ${a.proofs}</p>` : ''}
+          <div style="margin-top: 10px;">
+            <label class="apvo-label">Официальный ответ заявителю:</label>
+            <textarea class="apvo-textarea apvo-admin-res-text" placeholder="Введите ответ заявителю..." style="min-height: 80px;">${a.response || ''}</textarea>
+          </div>
+          <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+            <button type="button" class="apvo-btn-sm apvo-btn-gold apvo-save-appeal-btn" data-id="${a.id}">Сохранить ответ</button>
+            <button type="button" class="apvo-btn-sm apvo-btn-copy apvo-copy-appeal-btn" data-id="${a.id}">Скопировать для Discord</button>
+          </div>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+
+    container.querySelectorAll('.apvo-save-complaint-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-id');
+        const card = btn.closest('.apvo-item-card');
+        const status = card.querySelector('.apvo-admin-status-sel').value;
+        const resText = card.querySelector('.apvo-admin-res-text').value.trim();
+
+        btn.disabled = true;
+        const { error } = await sbClient.from('complaints').update({
+          status: status, response: resText
+        }).eq('id', id);
+
+        btn.disabled = false;
+        if (error) showToast('Ошибка: ' + error.message, true);
+        else showToast('Статус и решение сохранены!');
+      });
+    });
+
+    container.querySelectorAll('.apvo-save-appeal-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-id');
+        const card = btn.closest('.apvo-item-card');
+        const status = card.querySelector('.apvo-admin-status-sel').value;
+        const resText = card.querySelector('.apvo-admin-res-text').value.trim();
+
+        btn.disabled = true;
+        const { error } = await sbClient.from('appeals').update({
+          status: status, response: resText
+        }).eq('id', id);
+
+        btn.disabled = false;
+        if (error) showToast('Ошибка: ' + error.message, true);
+        else showToast('Статус и ответ сохранены!');
+      });
+    });
+
+    container.querySelectorAll('.apvo-copy-complaint-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        const c = complaints.find((x) => String(x.id) === String(id));
+        if (!c) return;
+        const discordTag = c.discord_id ? `<@${c.discord_id}>` : `@${c.discord_name}`;
+        const text = `⚖️ **[КВАЛИФИКАЦИОННАЯ КОМИССИЯ АПВО // ЖАЛОБА]**\n👤 **Заявитель:** ${c.applicant} (${discordTag})\n🎯 **Субъект жалобы:** ${c.target}\n📍 **Событие:** ${c.event}\n📜 **Нарушение:** ${c.violation}\n🔗 **Доказательства:** ${c.proofs || 'Не предоставлены'}\n❓ **Просьба:** ${c.request}\n✍️ **Подпись заявителя:** ${c.signature}\n📊 **Статус:** ${c.status || 'На проверке в КК'}\n🏛️ **Решение Палаты:** ${c.response || 'Находится на рассмотрении'}`;
+        navigator.clipboard.writeText(text).then(() => showToast('Форма жалобы скопирована для Discord!')).catch(() => showToast('Ошибка копирования', true));
+      });
+    });
+
+    container.querySelectorAll('.apvo-copy-appeal-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        const a = appeals.find((x) => String(x.id) === String(id));
+        if (!a) return;
+        const discordTag = a.discord_id ? `<@${a.discord_id}>` : `@${a.discord_name}`;
+        const text = `🏛️ **[ИНТЕРНЕТ-ПРИЕМНАЯ АПВО // АНКЕТА ОБРАЩЕНИЯ]**\n👤 **Гражданин:** ${a.ic_name} (Тел: ${a.phone})\n💬 **Discord заявителя:** ${discordTag}\n📋 **Тип обращения:** ${a.appeal_type}\n📝 **Суть обращения:**\n${a.body}\n🔗 **Приложения/Доказательства:** ${a.proofs || 'Отсутствуют'}\n📊 **Статус:** ${a.status || 'На рассмотрении'}\n⚖️ **Ответ руководства Палаты:** ${a.response || 'Ожидает резолюции'}`;
+        navigator.clipboard.writeText(text).then(() => showToast('Текст анкеты скопирован для Discord!')).catch(() => showToast('Ошибка копирования', true));
+      });
+    });
+  } catch (err) {
+    container.innerHTML = `<div style="color: #dc2626; padding: 20px;">Ошибка загрузки реестра: ${err.message}</div>`;
+  }
+};
+
+document.querySelectorAll('.apvo-nav-btn').forEach((btn) => {
+  btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+});
+
+const formAppeal = document.getElementById('apvo-form-appeal');
+if (formAppeal) formAppeal.addEventListener('submit', handleAppealSubmit);
+
+const formQuestion = document.getElementById('apvo-form-question');
+if (formQuestion) formQuestion.addEventListener('submit', handleQuestionSubmit);
+
+const formComplaint = document.getElementById('apvo-form-complaint');
+if (formComplaint) formComplaint.addEventListener('submit', handleComplaintSubmit);
+
+const loginBtn = document.getElementById('apvo-login-btn');
+if (loginBtn) loginBtn.addEventListener('click', handleLogin);
+
+const logoutBtn = document.getElementById('apvo-logout-btn');
+if (logoutBtn) logoutBtn.addEventListener('click', handleLogout);
+
+initSupabase();
